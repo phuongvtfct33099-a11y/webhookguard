@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#0b1020"/>
+<rect x="60" y="50" width="1080" height="575" rx="24" fill="#121a33" stroke="#24315e" stroke-width="2"/>
+<text x="100" y="135" font-family="sans-serif" font-size="44" font-weight="bold" fill="#e8ecf8">WebhookGuard</text>
+<text x="100" y="185" font-family="sans-serif" font-size="26" fill="#2ee6a8">Accept USDC payments without double-crediting anyone.</text>
+<text x="100" y="228" font-family="sans-serif" font-size="20" fill="#ffb454">TEST_MODE demo preview</text>
+<g font-family="sans-serif" font-size="24">
+<text x="100" y="300" fill="#9aa7c7">Payment confirmed</text><text x="780" y="300" font-weight="bold" fill="#e8ecf8">+$20.00 USDC</text>
+<text x="100" y="352" fill="#9aa7c7">Token fund (45%)</text><text x="780" y="352" font-weight="bold" fill="#e8ecf8">$9.00</text>
+<text x="100" y="404" fill="#9aa7c7">Reserve / server (55%)</text><text x="780" y="404" font-weight="bold" fill="#e8ecf8">$11.00</text>
+<text x="100" y="456" fill="#9aa7c7">Spendable today (cap $5)</text><text x="780" y="456" font-weight="bold" fill="#e8ecf8">$5.00</text>
+<text x="100" y="508" fill="#9aa7c7">Duplicate webhook</text><text x="780" y="508" font-weight="bold" fill="#e8ecf8">ignored</text>
+</g>
+<text x="100" y="585" font-family="sans-serif" font-size="22" fill="#9aa7c7">$19 launch · Node.js · Zero dependencies · SQLite idempotency</text>
+</svg>

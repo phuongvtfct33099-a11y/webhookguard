@@ -49,4 +49,6 @@ Until one is configured, the buy button stays disabled — the page takes no mon
 - Generic HMAC-SHA256 webhook adapter included; mapping your provider takes ~15 min.
 - No custody, no private keys, no seed phrases anywhere in the code.
 
+Questions / purchase inquiries: https://github.com/phuongvtfct33099-a11y/webhookguard/issues
+
 License: use in your own projects (commercial OK); don't resell the kit itself.

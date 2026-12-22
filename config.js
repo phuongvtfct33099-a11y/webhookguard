@@ -15,4 +15,10 @@ window.WEBHOOKGUARD_CONFIG = {
     // ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=<PUBLIC_ADDRESS>&uint256=19000000
     PAYMENT_URI: "",
   },
+  BANK_QR: {
+    IMAGE: "assets/bank-qr.png",
+    ACCOUNT_NAME: "[TÊN CHỦ TK]",
+    BANK: "[NGÂN HÀNG]",
+    PRICES_VND: { "MINI-01": 99000, "MINI-02": 129000, "MINI-03": 99000, "BUNDLE-MINI": 229000, "WEBHOOKGUARD": 499000 },
+  },
 };

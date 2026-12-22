@@ -102,6 +102,13 @@ GitHub | https://github.com</textarea>
 <p>Order note: <code id="orderNote"></code> <button class="act" id="copyNote">Copy order note</button></p>
 <p>Wallet: <code id="manualAddress"></code> <button class="act" id="copyAddr">Copy wallet address</button></p>
 <p id="manualContact" style="color:var(--muted);font-size:14px"></p>
+<hr style="border-color:var(--border)">
+<h3>Hoặc quét QR ngân hàng nội địa</h3>
+<p style="color:var(--muted);font-size:14px">Chủ TK: [TÊN CHỦ TK] · Ngân hàng: [NGÂN HÀNG]</p>
+<img src="assets/bank-qr.png" alt="QR chuyển khoản ngân hàng" style="max-width:300px;width:100%;border-radius:14px;display:block;margin:10px auto">
+<p>Số tiền: <b id="bankAmount"></b></p>
+<p>Nội dung chuyển khoản: <code id="bankNote"></code> <button class="act" id="copyBankNote">Copy nội dung</button></p>
+<p style="color:var(--muted);font-size:14px">Thay [email_nhận_file] bằng email của bạn. Chuyển xong gửi ảnh biên lai + email nhận file qua GitHub Issues, kiểm tra rồi gửi .zip trong 24h.</p>
 </div>
 <p id="buyNote" style="text-align:center;color:var(--muted)"></p>
 <p style="text-align:center;color:var(--muted);font-size:14px">Prefer card / crypto is hard? Tell us here: <a href="https://github.com/phuongvtfct33099-a11y/webhookguard/issues">GitHub Issues</a> — we count these requests to decide on card checkout.</p>
@@ -141,6 +148,9 @@ document.querySelectorAll(".buy").forEach(function(btn){btn.onclick=function(){
  var sku=btn.dataset.sku,price=btn.dataset.price;
  var note="SKU: "+sku+" | $"+price+" USDC (Base)";
  if(hasCheckout){window.open(cfg.CRYPTO_CHECKOUT_URL,"_blank");return}
+ var bankPrices=(cfg.BANK_QR&&cfg.BANK_QR.PRICES_VND)||{};
+ $("bankAmount").textContent=bankPrices[sku]?bankPrices[sku].toLocaleString("vi-VN")+" VND":"tương đương $"+price;
+ $("bankNote").textContent=sku+" [email_nhận_file]";
  if(hasManual){
   $("manualBox").style.display="block";
   $("manualTitle").textContent="Pay $"+price+" USDC (Base) — "+sku;
@@ -149,12 +159,16 @@ document.querySelectorAll(".buy").forEach(function(btn){btn.onclick=function(){
   $("manualContact").textContent="After paying, send tx hash + delivery email to "+(manual.CONTACT||"the seller")+". We verify on BaseScan and email your .zip within 24h.";
   $("manualBox").scrollIntoView({behavior:"smooth"});
  }else{
-  if(navigator.clipboard)navigator.clipboard.writeText(note);
-  $("buyNote").textContent="Checkout is being connected — order note copied: "+note+". Want it now? Open a GitHub issue and we will arrange payment.";
+  $("manualBox").style.display="block";
+  $("manualTitle").textContent="Thanh toán "+sku;
+  $("manualText").textContent="USDC (Base) đang được kết nối. Bạn có thể quét QR ngân hàng bên dưới ngay.";
+  $("orderNote").textContent=note;$("manualAddress").textContent="[chưa cắm địa chỉ USDC]";
+  $("manualBox").scrollIntoView({behavior:"smooth"});
  }
 }});
 $("copyAddr").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(manual.PUBLIC_ADDRESS||"");this.textContent="Copied"};
 $("copyNote").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText($("orderNote").textContent);this.textContent="Copied"};
+$("copyBankNote").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText($("bankNote").textContent);this.textContent="Đã copy"};
 
 /* FocusPocket free: pomodoro + max 3 tasks */
 var left=25*60,timer=null,tasks=[];

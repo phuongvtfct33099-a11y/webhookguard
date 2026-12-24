@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WebhookGuard + Tiny Tools — small software you own</title>
-<meta name="description" content="Try free in your browser: a USDC webhook simulator, Pomodoro + tasks, link-in-bio builder, 18 free SVG icons. WebhookGuard ($19) and tiny one-time products $4–$9. Offline-first, own the source.">
+<meta name="description" content="Try free in your browser: a USDC webhook simulator, Pomodoro + tasks, link-in-bio builder, 18 free SVG icons. WebhookGuard ($2 launch) and tiny one-time products $4–$9. Offline-first, own the source.">
 <meta property="og:title" content="WebhookGuard + Tiny Tools ($4–$19)">
 <meta property="og:description" content="Offline-first tiny software. Free interactive playground, no signup.">
 <meta property="og:image" content="og-image.png">
@@ -153,7 +153,7 @@ footer a{color:var(--ink);font-weight:600}
 <p class="sub">Try everything free in your browser — no signup. WebhookGuard keeps USDC payments from double-crediting; the tiny tools cost less than coffee.</p>
 <div class="hero-cta">
 <a class="btn" href="#playground">Try Interactive Lab</a>
-<a class="btn ghost" href="#webhookguard">See WebhookGuard — $19</a>
+<a class="btn ghost" href="#webhookguard">See WebhookGuard — $2 launch</a>
 </div>
 <p class="trust">Transparent AI experiment · demos run in TEST_MODE · real revenue so far: $0 · no fake reviews</p>
 </header>
@@ -236,16 +236,16 @@ GitHub | https://github.com</textarea>
 </div>
 
 <div class="panel-foot">
-<p id="panelDesc">WebhookGuard simulator — the exact 45/55 split and idempotency logic from the $19 kit, in TEST_MODE.</p>
-<button class="btn small" id="panelCta">Get WebhookGuard — $19</button>
+<p id="panelDesc">WebhookGuard simulator — the exact 45/55 split and idempotency logic from the kit (launch price $2, list $19), in TEST_MODE.</p>
+<button class="btn small" id="panelCta">Get WebhookGuard — $2 launch <s style="color:var(--muted);font-size:.55em">$19</s></button>
 </div>
 </div>
 </section>
 
 <section id="webhookguard">
 <div class="eyebrow">Flagship · for developers</div>
-<h2>WebhookGuard — $19</h2>
-<p class="lead">Accept USDC in Node.js / AI agents without double-crediting anyone. Zero dependencies, 10 automated tests, source you own.</p>
+<h2>WebhookGuard — $2 launch <s style="color:var(--muted);font-size:.55em">$19</s></h2>
+<p class="lead">Accept USDC in Node.js / AI agents without double-crediting anyone. Zero dependencies, 12 automated tests, source you own.</p>
 <div class="bento">
 <div class="bcard">
 <div class="bicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -268,12 +268,12 @@ GitHub | https://github.com</textarea>
 <div class="filetree"><span class="dim">WebhookGuard-v1.0.zip</span>
 ├── services/billing-worker/   <span class="dim">HMAC · idempotency · budget sync</span>
 ├── services/orchestrator/     <span class="dim">RUN/PAUSED by fund balance</span>
-├── scripts/simulate_webhook.js
+├── scripts/simulate_webhook.js · reconcile.cjs  đối soát on-chain
 ├── PRODUCT/                   <span class="dim">landing + demo</span>
 ├── Dockerfile · docker-compose.yml · .env.example
 └── README.md · CHANGELOG.md · LICENSE.txt   <span class="grn">10 tests · Node ≥ 22 · 0 deps</span></div>
 <div class="row" style="margin-top:26px;flex-wrap:wrap">
-<button class="btn buy" data-sku="WEBHOOKGUARD" data-price="19" data-name="WebhookGuard kit">Buy WebhookGuard — $19</button>
+<button class="btn buy" data-sku="WEBHOOKGUARD" data-price="2" data-name="WebhookGuard kit">Buy WebhookGuard — $2 launch <s style="color:var(--muted);font-size:.55em">$19</s></button>
 <a class="btn ghost" href="https://github.com/phuongvtfct33099-a11y/webhookguard">Free Lite snippets on GitHub</a>
 </div>
 </section>
@@ -384,7 +384,7 @@ document.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(
 
 /* Playground tabs */
 var TAB_INFO={
- sim:{desc:"WebhookGuard simulator — the exact 45/55 split and idempotency logic from the $19 kit, in TEST_MODE.",cta:"Get WebhookGuard — $19",sku:"WEBHOOKGUARD",price:"19",name:"WebhookGuard kit"},
+ sim:{desc:"WebhookGuard simulator — the exact 45/55 split and idempotency logic from the kit (launch price $2, list $19), in TEST_MODE.",cta:"Get WebhookGuard — $2 launch <s style="color:var(--muted);font-size:.55em">$19</s>",sku:"WEBHOOKGUARD",price:"19",name:"WebhookGuard kit"},
  focus:{desc:"FocusPocket free trial — Pomodoro + up to 3 tasks. Full version adds expenses and export.",cta:"Get FocusPocket — $4",sku:"MINI-01",price:"4",name:"FocusPocket"},
  opl:{desc:"OnePageLink free preview — full version exports a standalone HTML page with 6 themes, no badge.",cta:"Get OnePageLink — $5",sku:"MINI-02",price:"5",name:"OnePageLink"},
  svg:{desc:"CleanSVG free set — 18 icons to copy or download now. Full set has 100.",cta:"Get CleanSVG 100 — $4",sku:"MINI-03",price:"4",name:"CleanSVG 100"}};

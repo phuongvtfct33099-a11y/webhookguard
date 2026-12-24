@@ -253,8 +253,8 @@ GitHub | https://github.com</textarea>
 <span class="chip">x-signature · sha256=</span></div>
 <div class="bcard">
 <div class="bicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></div>
-<h3>Idempotent by design</h3><p>tx_hash is a SQLite primary key with a credited → applied state. Retries resume the sync, never re-credit.</p>
-<span class="chip">replay → 409</span></div>
+<h3>Idempotent by design</h3><p>tx_hash is a SQLite primary key with a credited → applied state. Retries resume the sync, never re-credit. A reconciliation script checks every ledger tx against Base RPC and flags missing or mismatched payments.</p>
+<span class="chip">replay → 409</span> <span class="chip">on-chain reconciliation included</span></div>
 <div class="bcard">
 <div class="bicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-8M21 19H3"/></svg></div>
 <h3>Revenue funds your tokens</h3><p>45% of net revenue auto-funds a daily-capped LLM budget (LiteLLM-compatible); 55% goes to reserve. Integer micro-USD math.</p>

@@ -261,7 +261,7 @@ GitHub | https://github.com</textarea>
 <section id="webhookguard">
 <div class="eyebrow">Flagship · for developers</div>
 <h2>WebhookGuard — $2 launch <s style="color:var(--muted);font-size:.55em">$19</s></h2>
-<p class="lead">Accept USDC in Node.js / AI agents without double-crediting anyone. Zero dependencies, 12 automated tests, source you own.</p>
+<p class="lead">Accept USDC in Node.js / AI agents without double-crediting anyone. Zero dependencies, 21 automated tests, source you own.</p>
 <div class="bento">
 <div class="bcard">
 <div class="bicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -269,8 +269,8 @@ GitHub | https://github.com</textarea>
 <span class="chip">x-signature · sha256=</span></div>
 <div class="bcard">
 <div class="bicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></div>
-<h3>Idempotent by design</h3><p>tx_hash is a SQLite primary key with a credited → applied state. Retries resume the sync, never re-credit. A reconciliation script checks every ledger tx against Base RPC and flags missing or mismatched payments.</p>
-<span class="chip">replay → 409</span> <span class="chip">on-chain reconciliation included</span></div>
+<h3>Idempotent by design</h3><p>tx_hash is a SQLite primary key with a credited → applied state. Retries resume the sync, never re-credit. A reconciliation script checks every ledger tx on-chain (Base, Polygon, Ethereum, Arbitrum), flags missing or mismatched payments, warns when a credit stays unapplied over 15 minutes, and groups mismatch rates by provider.</p>
+<span class="chip">replay → 409</span> <span class="chip">multi-EVM reconciliation</span> <span class="chip">stale-credit alert 15m</span></div>
 <div class="bcard">
 <div class="bicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-8M21 19H3"/></svg></div>
 <h3>Revenue funds your tokens</h3><p>45% of net revenue auto-funds a daily-capped LLM budget (LiteLLM-compatible); 55% goes to reserve. Integer micro-USD math.</p>
@@ -287,7 +287,7 @@ GitHub | https://github.com</textarea>
 ├── scripts/simulate_webhook.js · reconcile.cjs  đối soát on-chain
 ├── PRODUCT/                   <span class="dim">landing + demo</span>
 ├── Dockerfile · docker-compose.yml · .env.example
-└── README.md · CHANGELOG.md · LICENSE.txt   <span class="grn">10 tests · Node ≥ 22 · 0 deps</span></div>
+└── README.md · CHANGELOG.md · LICENSE.txt   <span class="grn">21 tests · Node ≥ 22 · 0 deps</span></div>
 <div class="row" style="margin-top:26px;flex-wrap:wrap">
 <button class="btn buy" data-sku="WEBHOOKGUARD" data-price="2" data-name="WebhookGuard kit">Buy WebhookGuard — $2 launch <s style="color:var(--muted);font-size:.55em">$19</s></button>
 <a class="btn ghost" href="https://github.com/phuongvtfct33099-a11y/webhookguard">Free Lite snippets on GitHub</a>

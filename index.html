@@ -26,8 +26,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .navlinks{display:flex;gap:28px}
 .navlinks a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
 .navlinks a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 20px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .12s cubic-bezier(.22,1,.36,1),background .15s}
-.btn:hover{background:#000;transform:translateY(-1px)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 20px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .28s cubic-bezier(.34,1.56,.64,1),background .15s}
+.btn:hover{background:#000;transform:translateY(-1px) scale(1.02)}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:#C9C9C4}
@@ -137,6 +137,20 @@ footer a{color:var(--ink);font-weight:600}
 @media(max-width:900px){.pricing{grid-template-columns:1fr 1fr}.bento{grid-template-columns:1fr}.two,.simgrid{grid-template-columns:1fr}.navlinks{display:none}}
 @media(max-width:560px){.logo .logosub{display:none}nav .btn{white-space:nowrap}.pricing{grid-template-columns:1fr}.panel{padding:22px}.hero{padding:64px 0 48px}section{padding:40px 0}#fpTimer{font-size:60px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Editorial Kinetic Scroll (Lenis + GSAP) — motion layer only */
+body{overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+nav{transition:background-color .35s cubic-bezier(.22,1,.36,1),border-color .35s cubic-bezier(.22,1,.36,1)}
+nav.scrolled{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border-bottom-color:rgba(17,17,19,.08)}
+.scroll-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;will-change:transform;pointer-events:none}
+nav{position:sticky}
+.hero{will-change:transform,opacity}
+h2.mask{overflow:hidden;padding-bottom:.12em;margin-bottom:-.02em}
+h2 .mask-inner{display:block;will-change:transform}
+@media (prefers-reduced-motion:reduce){.scroll-progress{display:none}}
 </style>
 </head>
 <body>
@@ -338,6 +352,9 @@ GitHub | https://github.com</textarea>
 </div>
 <div class="toast" id="toast">Copied</div>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="config.js"></script>
 <script>
 (function(){
@@ -465,12 +482,149 @@ $("badBtn").onclick=function(){log("✗ Forged webhook rejected 401 — HMAC mis
 $("nanBtn").onclick=function(){$("amount").value="";pay("0xnan")};
 render();log("TEST_MODE simulator ready. No real USDC moves on this page.");
 
-/* Scroll reveal, once */
+/* Scroll reveal, once — fallback only when GSAP/Lenis motion layer is unavailable */
 var revealEls=document.querySelectorAll(".showcase,.bcard,.filetree,.pcard,details");
+if(window.gsap&&window.ScrollTrigger&&window.Lenis&&!reduced){revealEls=[]}
 revealEls.forEach(function(el){el.classList.add("reveal")});
 if("IntersectionObserver" in window&&!reduced){var io=new IntersectionObserver(function(es){
  es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.1});
  revealEls.forEach(function(el){io.observe(el)})}else{revealEls.forEach(function(el){el.classList.add("in")})}
+})();
+</script>
+
+<script>
+/* Editorial Kinetic Scroll — Lenis x GSAP ScrollTrigger. Motion only: no copy/logic changes. */
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var nav=document.querySelector("nav");
+var progress=document.createElement("div");
+progress.className="scroll-progress";progress.setAttribute("aria-hidden","true");
+if(nav)nav.appendChild(progress);
+function onScrollState(y){
+  if(nav)nav.classList.toggle("scrolled",y>24);
+}
+if(reduced||!window.gsap||!window.ScrollTrigger||!window.Lenis){
+  /* Native fallback: progress + nav state only, content fully visible. */
+  var ticking=false;
+  window.addEventListener("scroll",function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      var y=window.scrollY||0;
+      onScrollState(y);
+      progress.style.transform="scaleX("+(max>0?Math.min(1,y/max):0)+")";
+      ticking=false;
+    });
+  },{passive:true});
+  onScrollState(window.scrollY||0);
+  return;
+}
+gsap.registerPlugin(ScrollTrigger);
+/* Protect nested scrollers before Lenis starts */
+document.querySelectorAll("#log,.modal,.filetree,.tabsbar,textarea").forEach(function(el){
+  el.setAttribute("data-lenis-prevent","");
+});
+var lenis=new Lenis({
+  lerp:0.09,
+  smoothWheel:true,
+  syncTouch:false,
+  wheelMultiplier:1,
+  touchMultiplier:1
+});
+lenis.on("scroll",function(e){
+  ScrollTrigger.update();
+  onScrollState(e.scroll!=null?e.scroll:(window.scrollY||0));
+});
+gsap.ticker.add(function(time){lenis.raf(time*1000)});
+gsap.ticker.lagSmoothing(0);
+onScrollState(window.scrollY||0);
+
+/* Anchor glide with sticky-header offset */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener("click",function(ev){
+    var id=a.getAttribute("href");
+    if(id==="#"){ev.preventDefault();lenis.scrollTo(0,{duration:1.15});return}
+    var target=document.querySelector(id);
+    if(!target)return;
+    ev.preventDefault();
+    var headerH=nav?nav.offsetHeight:64;
+    lenis.scrollTo(target,{offset:-headerH-8,duration:1.15,
+      easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))}});
+    history.replaceState(null,"",id);
+  });
+});
+
+/* Modal: freeze page scroll while open */
+var modalBack=document.getElementById("modalBack");
+if(modalBack&&"MutationObserver" in window){
+  new MutationObserver(function(){
+    if(modalBack.classList.contains("open"))lenis.stop();else lenis.start();
+  }).observe(modalBack,{attributes:true,attributeFilter:["class"]});
+}
+
+/* Hairline progress, scrubbed to real scroll */
+gsap.to(progress,{scaleX:1,ease:"none",
+  scrollTrigger:{start:0,end:"max",scrub:0.3}});
+
+/* Hero scroll-out scrub (Apple signature) */
+gsap.to(".hero",{scale:0.96,y:-28,opacity:0.3,ease:"none",transformOrigin:"50% 0%",
+  scrollTrigger:{trigger:".hero",start:"top top+=64",end:"bottom top+=64",scrub:true}});
+/* Next section rises with depth */
+gsap.fromTo("#playground .showcase",{y:36},{y:0,ease:"none",
+  scrollTrigger:{trigger:"#playground",start:"top bottom",end:"top 35%",scrub:true}});
+
+/* Editorial masked headline reveal */
+document.querySelectorAll("section h2").forEach(function(h){
+  var inner=document.createElement("span");inner.className="mask-inner";
+  while(h.firstChild)inner.appendChild(h.firstChild);
+  h.appendChild(inner);h.classList.add("mask");
+  gsap.fromTo(inner,{yPercent:112},{yPercent:0,duration:1.05,ease:"expo.out",
+    scrollTrigger:{trigger:h,start:"top 88%",once:true},
+    onComplete:function(){gsap.set(inner,{clearProps:"transform"})}});
+});
+
+/* Cards enter: scale + rise, once, GPU-only */
+var cards=gsap.utils.toArray(".bcard,.pcard,.filetree,details");
+gsap.set(cards,{y:28,scale:0.97,opacity:0});
+ScrollTrigger.batch(cards,{
+  start:"top 90%",once:true,
+  onEnter:function(batch){
+    gsap.to(batch,{y:0,scale:1,opacity:1,duration:0.9,ease:"expo.out",stagger:0.07,overwrite:true,
+      onComplete:function(){gsap.set(batch,{clearProps:"transform,opacity"})}});
+  }
+});
+/* Safety: anything already in view on load must never stay hidden */
+requestAnimationFrame(function(){
+  cards.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight&&r.bottom>0){
+      gsap.to(el,{y:0,scale:1,opacity:1,duration:0.7,ease:"expo.out",overwrite:true,
+        onComplete:function(){gsap.set(el,{clearProps:"transform,opacity"})}});
+    }
+  });
+});
+
+/* Velocity micro-skew (Lusion), capped at 1.2deg, decays to rest */
+var skewTargets=gsap.utils.toArray(".showcase,.bento,.pricing");
+var skewSetters=skewTargets.map(function(el){
+  return gsap.quickTo(el,"skewY",{duration:0.5,ease:"power3.out"});
+});
+var proxy={skew:0};
+lenis.on("scroll",function(e){
+  var v=(e.velocity!=null?e.velocity:0);
+  var target=gsap.utils.clamp(-1.2,1.2,v*-0.06);
+  if(Math.abs(target)>Math.abs(proxy.skew)){
+    proxy.skew=target;
+    skewSetters.forEach(function(fn){fn(target)});
+    gsap.to(proxy,{skew:0,duration:0.7,ease:"power3.out",overwrite:true,
+      onUpdate:function(){skewSetters.forEach(function(fn){fn(proxy.skew)})}});
+  }
+});
+
+function refresh(){ScrollTrigger.refresh()}
+window.addEventListener("load",refresh);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refresh);
 })();
 </script>
 </body>

@@ -150,6 +150,8 @@ nav{position:sticky}
 .hero{will-change:transform,opacity}
 h2.mask{overflow:hidden;padding-bottom:.12em;margin-bottom:-.02em}
 h2 .mask-inner{display:block;will-change:transform}
+#log,.modal,.filetree{overscroll-behavior:contain}
+.modal>.row:first-child{position:sticky;top:-30px;background:#fff;z-index:3;padding:16px 0 10px;margin-top:-16px}
 @media (prefers-reduced-motion:reduce){.scroll-progress{display:none}}
 </style>
 </head>
@@ -177,7 +179,7 @@ h2 .mask-inner{display:block;will-change:transform}
 <h2>Try before you pay anything</h2>
 <p class="lead">Four working demos in one frame. Switch tabs — everything runs locally in your browser.</p>
 <div class="showcase">
-<div class="tabsbar"><div class="tabs" id="tabs">
+<div class="tabsbar" data-lenis-prevent><div class="tabs" id="tabs">
 <span class="tabthumb" id="tabThumb"></span>
 <button class="tab active" data-tab="sim">WebhookGuard Sim</button>
 <button class="tab" data-tab="focus">FocusPocket</button>
@@ -204,7 +206,7 @@ h2 .mask-inner{display:block;will-change:transform}
 <div class="stat"><span>Reserve / server (55%)</span><b id="reserve">$0.00</b></div>
 <div class="stat"><span>Spendable today (cap $5)</span><b id="today">$0.00</b></div>
 <div class="split" aria-hidden="true"><i class="a" id="splitA"></i><i class="b" id="splitB"></i></div>
-<div id="log" aria-live="polite"></div>
+<div id="log" aria-live="polite" data-lenis-prevent></div>
 </div>
 </div>
 </div>
@@ -279,7 +281,7 @@ GitHub | https://github.com</textarea>
 <span class="chip">RUN / PAUSED</span></div>
 </div>
 <div style="height:16px"></div>
-<div class="filetree"><span class="dim">WebhookGuard-v1.0.zip</span>
+<div class="filetree" data-lenis-prevent><span class="dim">WebhookGuard-v1.0.zip</span>
 ├── services/billing-worker/   <span class="dim">HMAC · idempotency · budget sync</span>
 ├── services/orchestrator/     <span class="dim">RUN/PAUSED by fund balance</span>
 ├── scripts/simulate_webhook.js · reconcile.cjs  đối soát on-chain
@@ -325,7 +327,7 @@ GitHub | https://github.com</textarea>
 </div>
 
 <div class="modal-back" id="modalBack" role="dialog" aria-modal="true">
-<div class="modal">
+<div class="modal" data-lenis-prevent>
 <div class="row" style="justify-content:space-between">
 <h3 id="modalTitle">Checkout</h3>
 <button class="btn ghost small" id="modalClose" aria-label="Close">✕</button>
@@ -530,7 +532,10 @@ var lenis=new Lenis({
   smoothWheel:true,
   syncTouch:false,
   wheelMultiplier:1,
-  touchMultiplier:1
+  touchMultiplier:1,
+  prevent:function(node){
+    return !!(node&&(node.id==="log"||(node.classList&&(node.classList.contains("modal")||node.classList.contains("filetree")||node.classList.contains("tabsbar")))));
+  }
 });
 lenis.on("scroll",function(e){
   ScrollTrigger.update();
@@ -568,7 +573,7 @@ gsap.to(progress,{scaleX:1,ease:"none",
   scrollTrigger:{start:0,end:"max",scrub:0.3}});
 
 /* Hero scroll-out scrub (Apple signature) */
-gsap.to(".hero",{scale:0.96,y:-28,opacity:0.3,ease:"none",transformOrigin:"50% 0%",
+gsap.to(".hero",{scale:0.94,y:-36,opacity:0.18,ease:"none",transformOrigin:"50% 0%",
   scrollTrigger:{trigger:".hero",start:"top top+=64",end:"bottom top+=64",scrub:true}});
 /* Next section rises with depth */
 gsap.fromTo("#playground .showcase",{y:36},{y:0,ease:"none",
@@ -622,6 +627,14 @@ lenis.on("scroll",function(e){
   }
 });
 
+setTimeout(function(){
+  document.querySelectorAll(".bcard,.pcard,.filetree,details,section h2 .mask-inner").forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight&&r.bottom>0&&parseFloat(getComputedStyle(el).opacity)<0.05){
+      gsap.set(el,{clearProps:"transform,opacity"});
+    }
+  });
+},2600);
 function refresh(){ScrollTrigger.refresh()}
 window.addEventListener("load",refresh);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refresh);
